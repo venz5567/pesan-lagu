@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pesanku untukmu</title>
+<meta name="claude:search" content="Halaman pemutar musik personal berbahasa Indonesia. Ada sapaan nama, piringan hitam berputar, judul lagu, kotak lirik yang berjalan, tombol putar dengan garis progres, dan kartu pesan untuk seseorang. Tampilan bergaya kartu ucapan musik, mirip pemutar lagu Spotify mini.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6ef; --ink:#27362e; --mute:#5c6e60; --card:rgba(255,255,255,.82); --line:rgba(39,54,46,.16);
+  --a:#bf7786; --b:#c2a85d; --green:#66836c; --gift-pink:#f4e8eb; --gift-yellow:#f1ecd9; --gift-green:#e5ece3; --disc:#24382e; --on-a:#fff;
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#242522;--ink:#f7f3e9;--mute:#c9c5ba;--card:rgba(248,246,236,.08);--line:rgba(248,246,236,.18);--a:#d994a2;--b:#d4be79;--green:#8ea68d;--gift-pink:#413238;--gift-yellow:#443f32;--gift-green:#343a34;--disc:#151816;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#242522;--ink:#f7f3e9;--mute:#c9c5ba;--card:rgba(248,246,236,.08);--line:rgba(248,246,236,.18);--a:#d994a2;--b:#d4be79;--green:#8ea68d;--gift-pink:#413238;--gift-yellow:#443f32;--gift-green:#343a34;--disc:#151816;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5;
+  background-image:radial-gradient(60rem 40rem at 90% -10%,color-mix(in srgb,var(--gift-pink) 82%,transparent),transparent 60%),radial-gradient(50rem 35rem at -10% 110%,color-mix(in srgb,var(--gift-green) 75%,transparent),transparent 60%),radial-gradient(42rem 30rem at 58% 100%,color-mix(in srgb,var(--gift-yellow) 60%,transparent),transparent 65%);
+  background-attachment:fixed}
+.wrap{max-width:1040px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(20px,4vw,36px)}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5.2vw,3rem);letter-spacing:-.03em;line-height:1.05;margin:0;overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.gift-wrap{position:relative;isolation:isolate;max-width:1040px;margin:28px auto 0;padding:42px clamp(18px,4vw,40px) clamp(18px,4vw,40px);overflow:hidden;border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 50px rgba(35,55,43,.1);background:linear-gradient(90deg,transparent 48%,color-mix(in srgb,var(--gift-yellow) 20%,transparent) 48% 52%,transparent 52%),linear-gradient(0deg,transparent 48%,color-mix(in srgb,var(--gift-green) 18%,transparent) 48% 52%,transparent 52%),var(--card);backdrop-filter:blur(14px)}
+.gift-bow{position:absolute;z-index:1;top:6px;left:50%;width:92px;height:30px;transform:translateX(-50%);pointer-events:none}
+.gift-bow span{position:absolute;top:3px;width:42px;height:24px;border:2px solid color-mix(in srgb,var(--a) 58%,var(--line));background:color-mix(in srgb,var(--gift-pink) 78%,transparent)}
+.gift-bow span:first-child{left:4px;border-radius:70% 45% 55% 60%;transform:rotate(18deg)}
+.gift-bow span:nth-child(2){right:4px;border-radius:45% 70% 60% 55%;transform:rotate(-18deg)}
+.gift-bow i{position:absolute;left:39px;top:9px;width:15px;height:15px;border:2px solid color-mix(in srgb,var(--b) 72%,var(--line));border-radius:50%;background:var(--gift-yellow)}
+.player{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(20px,5vw,56px);align-items:center;background:transparent;border:0;border-radius:0;padding:0;backdrop-filter:none}
+.disc-wrap{position:relative;aspect-ratio:1;width:100%;max-width:380px;margin:0 auto}
+.disc{position:absolute;inset:0;border-radius:50%;background:
+  repeating-radial-gradient(circle at 50% 50%,transparent 0 3px,rgba(255,255,255,.06) 3px 4px),
+  conic-gradient(from 20deg,var(--disc),color-mix(in srgb,var(--disc) 72%,var(--green)) 12%,var(--disc) 25%,color-mix(in srgb,var(--disc) 72%,var(--green)) 37%,var(--disc) 50%,color-mix(in srgb,var(--disc) 72%,var(--green)) 62%,var(--disc) 75%,color-mix(in srgb,var(--disc) 72%,var(--green)) 87%,var(--disc));
+  box-shadow:0 24px 50px -18px color-mix(in srgb,var(--a) 70%,#000),0 0 0 2px var(--line);animation:spin 9s linear infinite;animation-play-state:paused}
+.playing .disc{animation-play-state:running}
+.label{position:absolute;inset:33%;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b)) center/cover;box-shadow:0 0 0 6px var(--disc)}
+.label::after{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--disc)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.info{min-width:0}
+.title{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,4.4vw,2.6rem);letter-spacing:-.025em;line-height:1.1;margin:0;overflow-wrap:anywhere}
+.artist{margin:6px 0 18px;color:var(--mute);font-weight:500;font-size:1.05rem}
+.lyrics{border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:128px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:color-mix(in srgb,var(--card) 72%,transparent)}
+.lyrics .now{font-family:var(--head);font-weight:700;font-size:clamp(1.15rem,3vw,1.6rem);line-height:1.25;transition:opacity .35s}
+.lyrics .next{color:var(--mute);font-size:1rem}
+.lyrics .word-active{color:var(--a);text-decoration:underline;text-decoration-color:var(--b);text-underline-offset:.18em}
+.bar{display:flex;justify-content:center;align-items:center;margin-top:22px}
+.play{flex:none;width:68px;height:68px;border-radius:50%;border:1px solid color-mix(in srgb,var(--b) 72%,var(--line));background:linear-gradient(135deg,var(--green),color-mix(in srgb,var(--green) 78%,var(--ink)));color:var(--on-a);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px -12px var(--green);transition:transform .15s}
+.play:active{transform:scale(.92)}
+.play svg{width:28px;height:28px;fill:currentColor}
+.times{display:flex;justify-content:space-between;color:var(--mute);font-size:.85rem;margin-top:8px;font-variant-numeric:tabular-nums}
+.seek{width:100%;margin:10px 0 0;accent-color:var(--a)}
+.proposal-dialog{position:relative;width:min(440px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(20,30,22,.24);text-align:center;overflow:hidden}
+.proposal-dialog::backdrop{background:rgba(18,25,20,.55);backdrop-filter:blur(5px)}
+.proposal-content{padding:clamp(28px,7vw,42px);background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--gift-pink) 70%,transparent),transparent 58%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--gift-green) 55%,transparent),transparent 58%),var(--card)}
+.proposal-mark{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 16px;border:1px solid var(--line);border-radius:50%;background:var(--gift-yellow);color:var(--green);font-size:1.35rem}
+.proposal-dialog h2{margin:0 32px 10px;font:700 clamp(1.75rem,6vw,2.4rem)/1.15 var(--head);color:var(--ink)}
+.proposal-dialog p{margin:0;color:var(--mute)}
+.proposal-choices{display:flex;justify-content:center;gap:12px;margin-top:24px}
+.proposal-choice,.proposal-close{min-width:100px;min-height:48px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 1rem var(--body);cursor:pointer}
+.proposal-choice.yes{border-color:transparent;background:var(--green);color:#fff}
+.proposal-choice:hover,.proposal-close:hover{filter:brightness(.96)}
+.proposal-close{position:absolute;top:12px;right:12px;min-width:40px;min-height:40px;padding:0;border-radius:50%;font-size:1.3rem;line-height:1}
+.proposal-response{margin-top:20px!important;color:var(--green)!important;font-weight:600}
+.proposal-response[hidden],.proposal-choices[hidden]{display:none}
+@media (max-width:720px){.gift-wrap{margin-top:24px;padding:40px 18px 20px;border-radius:24px}.player{grid-template-columns:1fr}.disc-wrap{max-width:290px}.info{text-align:center}.bar{margin-top:18px}}
+@media (prefers-reduced-motion:reduce){.disc{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <h1 id="hi">Hi, Marwah Adelia Zahra</h1>
+  </header>
+
+  <main>
+    <div class="gift-wrap">
+      <div class="gift-bow" aria-hidden="true"><span></span><span></span><i></i></div>
+      <section class="player" id="player" aria-label="Pemutar lagu">
+      <div class="disc-wrap"><div class="disc"></div><div class="label" id="cover"></div></div>
+      <div class="info">
+        <h2 class="title" id="song">Nama Lagu</h2>
+        <p class="artist" id="artist">Nama artis</p>
+        <div class="lyrics" aria-live="off"><div class="now" id="now">~ Lyrics</div><div class="next" id="next"></div></div>
+        <input class="seek" id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posisi lagu">
+        <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+        <div class="bar">
+          <button class="play" id="play" type="button" aria-label="Putar lagu"><svg viewBox="0 0 24 24" id="icon"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+        </div>
+      </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<dialog class="proposal-dialog" id="proposalDialog" aria-labelledby="proposalTitle" aria-describedby="proposalDescription">
+  <div class="proposal-content">
+    <button class="proposal-close" id="proposalClose" type="button" aria-label="Tutup">×</button>
+    <span class="proposal-mark" aria-hidden="true">♡</span>
+    <h2 id="proposalTitle">Will you be mine?</h2>
+    <p id="proposalDescription">Ada satu pertanyaan kecil untukmu.</p>
+    <div class="proposal-choices" id="proposalChoices">
+      <button class="proposal-choice yes" id="proposalYes" type="button">Yes</button>
+      <button class="proposal-choice" id="proposalNo" type="button">No</button>
+    </div>
+    <p class="proposal-response" id="proposalResponse" role="status" hidden></p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var KEY="pesan-lagu-v1";
+  var d={name:"Marwah Adelia Zahra",song:"Glue Song",artist:"Beabadoobee"};
+  try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(var k in s)d[k]=s[k]}catch(e){}
+
+  var timedLyricSource=`
+[00:12.575] <00:12.575>I've <00:13.124>never <00:14.093>known <00:14.581>someone <00:15.413>like <00:15.997>you
+[00:18.891] <00:18.891>Tangled <00:20.03>in <00:20.474>love, <00:20.925>stuck <00:21.608>by <00:22.12>you
+[00:23.081] <00:23.081>From <00:23.493>the <00:23.675>glue
+[00:25.177] <00:25.177>Don't <00:25.624>forget <00:26.515>to <00:26.799>kiss <00:27.367>me
+[00:27.831] <00:27.831>Or <00:28.46>else <00:28.884>you'll <00:29.193>have <00:29.652>to <00:29.903>miss <00:30.373>me
+[00:31.147] <00:31.147>I <00:31.346>guess <00:31.683>I'm <00:32.226>stuck <00:32.797>for<00:33.162>ever
+[00:34.209] <00:34.209>By <00:34.539>the <00:34.734>glue
+[00:35.818] <00:35.818>Oh, <00:36.095>and <00:36.308>you
+[00:50.42] <00:50.42>Finding <00:51.608>the <00:52.093>right <00:52.606>words
+[00:53.354] <00:53.354>To <00:53.685>use <00:54.135>for <00:54.653>this <00:55.135>song
+[00:56.568] <00:56.568>I <00:56.829>have <00:57.39>you <00:57.938>in <00:58.324>mind
+[00:58.824] <00:58.824>So <00:59.408>it <00:59.923>won't <01:00.424>take <01:00.926>so <01:01.424>long
+[01:03.141] <01:03.141>Never <01:03.893>thought <01:04.438>I'd <01:04.648>find <01:05.26>you
+[01:05.825] <01:05.825>But <01:06.042>you're <01:06.317>here, <01:06.772>and <01:07.038>so <01:07.519>I <01:07.887>love <01:08.406>you
+[01:08.893] <01:08.893>I'm <01:09.183>not <01:09.49>wrong
+[01:10.528] <01:10.528>When <01:10.83>I <01:11.048>say <01:11.673>I've <01:12.188>been <01:12.566>stuck
+[01:13.711] <01:13.711>By <01:13.991>the <01:14.22>glue <01:14.746>onto <01:15.711>you
+[01:20.029] <01:20.029>I've <01:20.293>been <01:20.485>stuck <01:20.969>by <01:22.058>glue
+[01:26.875] <01:26.875>Right <01:27.269>onto <01:28.254>you
+[01:32.656] <01:32.656>I've <01:32.923>been <01:33.139>stuck <01:33.744>by <01:34.781>glue
+[01:40.999] <01:40.999>I've <01:41.598>never <01:42.586>known
+[01:47.351] <01:47.351>I've <01:47.807>never <01:48.88>known <01:49.383>someone <01:50.198>like <01:50.825>you
+[01:53.712] <01:53.712>I've <01:54.212>never <01:55.20>known
+[02:00.02] <02:00.02>I've <02:00.419>never <02:01.399>known <02:02.001>someone <02:02.813>like <02:03.465>you
+`;
+  var audio=null, sim=true, coverUrl="", playing=false, proposalShown=false, t=0, dur=180, lyricRows=[], lyricWordNodes=[], displayedRow=-2, displayedWord=-2, last=0, timer=null;
+
+  function parseTimedLyrics(source){
+    return source.trim().split(/\r?\n/).map(function(row){
+      return Array.from(row.matchAll(/<(\d{2}):(\d{1,2}(?:\.\d+)?)>\s*([^<]+)/g),function(match){
+        return {time:Number(match[1])*60+Number(match[2]),text:match[3].trim()};
+      }).filter(function(word){return word.text});
+    }).filter(function(row){return row.length});
+  }
+
+  function lyricRowText(row){return row.map(function(word){return word.text}).join(" ")}
+
+  function fmt(x){x=Math.max(0,Math.floor(x));return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}
+
+  function render(){
+    $("hi").textContent="Hi, "+d.name;
+    $("song").textContent=d.song;
+    $("artist").textContent=d.artist;
+    document.title="Pesan untuk "+d.name;
+    lyricRows=parseTimedLyrics(timedLyricSource);
+    if(coverUrl)$("cover").style.backgroundImage="url("+coverUrl+")";
+    draw();
+  }
+
+  function draw(){
+    var p=dur?t/dur:0; p=Math.min(1,Math.max(0,p));
+    $("seek").value=p*100;
+    $("cur").textContent=fmt(t);
+    $("dur").textContent=fmt(dur);
+    var rowIndex=-1;
+    for(var row=0;row<lyricRows.length;row++){
+      if(t>=lyricRows[row][0].time)rowIndex=row;else break;
+    }
+    var wordIndex=-1;
+    if(rowIndex>=0){
+      for(var word=0;word<lyricRows[rowIndex].length;word++){
+        if(t>=lyricRows[rowIndex][word].time)wordIndex=word;else break;
+      }
+    }
+    if(rowIndex!==displayedRow){
+      displayedRow=rowIndex;displayedWord=-2;lyricWordNodes=[];
+      var nowLine=$("now");nowLine.replaceChildren();
+      if(rowIndex<0){
+        nowLine.textContent="♫";
+        $("next").textContent=lyricRows.length?lyricRowText(lyricRows[0]):"";
+      }else{
+        lyricRows[rowIndex].forEach(function(item,index){
+          var wordNode=document.createElement("span");
+          wordNode.textContent=item.text;
+          nowLine.appendChild(wordNode);
+          lyricWordNodes.push(wordNode);
+          if(index<lyricRows[rowIndex].length-1)nowLine.appendChild(document.createTextNode(" "));
+        });
+        $("next").textContent=lyricRows[rowIndex+1]?lyricRowText(lyricRows[rowIndex+1]):"";
+      }
+    }
+    if(rowIndex>=0&&wordIndex!==displayedWord){
+      lyricWordNodes.forEach(function(node,index){node.classList.toggle("word-active",index===wordIndex)});
+      displayedWord=wordIndex;
+    }
+  }
+
+  function setIcon(){
+    $("icon").innerHTML=playing?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4.5v15l13-7.5z"/>';
+    $("play").setAttribute("aria-label",playing?"Jeda lagu":"Putar lagu");
+    $("player").classList.toggle("playing",playing);
+  }
+
+  function tick(){
+    var now=performance.now(), dt=(now-last)/1000; last=now;
+    if(audio&&!sim){t=audio.currentTime;dur=audio.duration||dur}
+    else{t+=dt;if(t>=dur){t=0}}
+    draw();
+  }
+
+  function toggle(){
+    if(playing){
+      playing=false;
+      if(audio&&!sim)audio.pause();
+      clearInterval(timer);
+    }else{
+      playing=true;
+      last=performance.now();
+      if(audio&&!sim)audio.play().catch(function(){playing=false;clearInterval(timer);setIcon()});
+      timer=setInterval(tick,200);
+    }
+    setIcon();
+  }
+
+  $("play").addEventListener("click",toggle);
+  $("seek").addEventListener("input",function(e){
+    t=dur*e.target.value/100;
+    if(audio&&!sim)audio.currentTime=t;
+    draw();
+  });
+
+  function loadAudio(src){
+    audio=new Audio(src);sim=false;t=0;
+    audio.addEventListener("loadedmetadata",function(){dur=audio.duration;draw()});
+    audio.addEventListener("ended",function(){
+      var completedFullListen=hasListenedToWholeSong();
+      playing=false;clearInterval(timer);t=0;setIcon();draw();
+      if(completedFullListen&&!proposalShown){proposalShown=true;$("proposalDialog").showModal();$("proposalYes").focus()}
+    });
+  }
+  function hasListenedToWholeSong(){
+    if(!audio||!Number.isFinite(audio.duration)||audio.duration<=0)return false;
+    var ranges=audio.played,totalPlayed=0;
+    for(var range=0;range<ranges.length;range++)totalPlayed+=ranges.end(range)-ranges.start(range);
+    return ranges.length>0&&ranges.start(0)<=0.75&&ranges.end(ranges.length-1)>=audio.duration-0.75&&totalPlayed>=audio.duration*0.98;
+  }
+  $("proposalYes").addEventListener("click",function(){
+    $("proposalResponse").textContent="Yeay! Aku senang banget. ♡";
+    $("proposalResponse").hidden=false;
+    $("proposalChoices").hidden=true;
+  });
+  $("proposalNo").addEventListener("click",function(){
+    $("proposalResponse").textContent="Makasih sudah mendengarkan sampai akhir. ♡";
+    $("proposalResponse").hidden=false;
+    $("proposalChoices").hidden=true;
+  });
+  $("proposalClose").addEventListener("click",function(){$("proposalDialog").close()});
+  loadAudio("Song1.mp3");
+  coverUrl="cover.jpg";
+  render();
+})();
+</script>
+</body>
+</html>
